@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Report</title>
+  <style>
+    .history { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 16px; margin-bottom:24px; }
+    .history > summary { cursor:pointer; font-weight:600; font-size:14px; }
+    .hwrap { overflow-x:auto; margin-top:10px; }
+    .history table { border-collapse:collapse; width:100%; font-size:13px; }
+    .history th, .history td { text-align:left; padding:6px 10px; border-top:1px solid #30363d; vertical-align:top; white-space:nowrap; }
+    .history th { color:#7d8590; font-weight:600; border-top:none; }
+    .history td.lbl { white-space:normal; max-width:260px; color:#adbac7; }
+    .history a { color:#58a6ff; text-decoration:none; } .history a:hover { text-decoration:underline; }
+    .history tr.cur td { background:#1c2330; }
+    .history .p { color:#3fb950; } .history .f { color:#f85149; } .history .s { color:#7d8590; }
+    .now { background:#1f6feb; color:#fff; border-radius:10px; padding:1px 7px; font-size:11px; }
+    .barc { min-width:140px; } .bar { display:flex; height:8px; border-radius:4px; overflow:hidden; background:#0d1117; margin-top:5px; }
+    .hf summary { cursor:pointer; color:#f85149; } .hf ul { margin:6px 0 0; padding-left:18px; white-space:normal; color:#ffa198; max-width:520px; }
+    .back { color:#58a6ff; font-size:13px; text-decoration:none; display:inline-block; margin-bottom:12px; }
+    body { font-family: system-ui, sans-serif; background:#0d1117; color:#e6edf3; margin:0; padding:32px; }
+    h1 { font-size:20px; margin:0 0 4px; }
+    .meta { color:#7d8590; font-size:13px; margin-bottom:20px; }
+    .summary { display:flex; gap:12px; margin-bottom:24px; }
+    .card { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 18px;
+            font-family:inherit; font-size:14px; font-weight:600; color:#e6edf3; cursor:pointer;
+            transition:border-color .15s, box-shadow .15s; }
+    .card:hover { border-color:#484f58; }
+    .card.active { border-color:#58a6ff; box-shadow:0 0 0 1px #58a6ff; }
+    .card.pass { color:#3fb950; } .card.fail { color:#f85149; } .card.skip { color:#7d8590; }
+    .file { color:#7d8590; font-size:13px; margin:18px 0 6px; font-weight:600; }
+    .suite-group.lvl1 { margin:18px 0 10px; }
+    .suite-group.lvl1 > .suite { font-size:16px; color:#e6edf3; padding-bottom:6px; border-bottom:1px solid #30363d; margin-bottom:10px; }
+    .suite-group.lvl2 { margin:8px 0 14px 14px; padding-left:12px; border-left:2px solid #30363d; }
+    .suite-group.lvl2 > .suite { font-size:14px; color:#adbac7; margin:4px 0 8px; }
+    .suite { font-weight:600; }
+    .suite .cnt { color:#3fb950; font-size:12px; font-weight:500; margin-left:8px; }
+    .suite.bad .cnt { color:#f85149; }
+    .test-item { margin-bottom:6px; }
+    .test { display:flex; align-items:center; gap:16px; background:#161b22; border:1px solid #30363d;
+            border-radius:6px; padding:12px 16px; cursor:pointer; list-style:none; user-select:none; }
+    .test::-webkit-details-marker { display:none; }
+    .test:hover { border-color:#484f58; }
+    .chev { color:#7d8590; font-size:11px; width:12px; transition:transform .15s; }
+    details[open] > .test .chev { transform:rotate(90deg); }
+    .st { min-width:110px; font-weight:600; font-size:13px; }
+    .name { flex:1; }
+    .dur { color:#7d8590; font-size:13px; }
+    .err { background:#161b22; border:1px solid #f85149; border-left:3px solid #f85149; border-radius:6px;
+           padding:12px 16px; margin:-2px 0 10px; color:#ffa198; font-size:12px; white-space:pre-wrap;
+           overflow-x:auto; font-family:monospace; }
+    .log { background:#0b0f14; border:1px solid #30363d; border-left:3px solid #3fb950; border-radius:6px;
+           padding:12px 16px; margin:-2px 0 10px; color:#adbac7; font-size:12px; white-space:pre-wrap;
+           overflow-x:auto; font-family:monospace; line-height:1.5; }
+    .log a { color:#58a6ff; text-decoration:underline; word-break:break-all; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../index.html">← ისტორია / ბოლო გაშვება</a>
+  <h1>🎭 Playwright Test Report</h1>
+  <div class="meta">12/3/2026, 7:30:26 PM · tests/Smoke · 6 წთ</div>
+  <div class="summary">
+    <button type="button" class="card active" data-filter="all">Total: 40</button>
+    <button type="button" class="card pass" data-filter="pass">✅ Passed: 39</button>
+    <button type="button" class="card fail" data-filter="fail">❌ Failed: 1</button>
+    <button type="button" class="card skip" data-filter="skip">⏭️ Skipped: 0</button>
+  </div>
+  <div class="file-group"><div class="file">tests/Smoke/add-money.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Add money — STANDARD, TBC ბარათით (0.13 ₾)</span>
+            <span class="dur">51.0s</span>
+          </summary><pre class="log">✅ Balance before: 12.78 GEL
+✅ Payment URL: [link]
+✅ Payment page opened
+✅ OTP: ••••
+
+📊 Add money — ბარათი TBC · distributionFlow - · RECEIVER commission · GEL
+   საწყისი თანხა (initialAmount): 0.13 GEL
+   საკომისიო: sender 0 GEL, receiver 0.01 GEL
+   იუზერმა გადაიხადა: 0.13 + 0 = 0.13 GEL
+   ბალანსი: იყო 12.78 → გახდა 12.9 GEL (დაემატა 0.12, უნდა დამატებოდა 0.13 − 0.01 = 0.12)
+   ტრანზაქცია: operationType=TOP_UP, status=COLLECTED
+   ✅ ბალანსი აისახა, საკომისიო სწორად მოიწერა</pre></details></div><div class="file-group"><div class="file">tests/Smoke/callback-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Callback — გადახდა → callback მოვიდა (SUCCESS)</span>
+            <span class="dur">49.8s</span>
+          </summary><pre class="log">🌐 Webhook inbox (ბრაუზერში გახსენი): [link]
+✅ Order Created
+✅ Payment page opened
+✅ OTP: ••••
+✅ Found 1 callback(s)
+✅ Callback received — d5a2be0e-297d-49eb-b2bb-f2c0a90d22da · status SUCCESS</pre></details></div><div class="file-group"><div class="file">tests/Smoke/check-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">CHECK ორდერის შექმნა</span>
+            <span class="dur">3.6s</span>
+          </summary><pre class="log">✅ Check Order Created — 0.1 GEL · caaaf5ac-a593-4d49-b199-78963b33c2a3
+Payment URL: [link]
+✅ CHECK page opened — 0.1 ₾</pre></details></div><div class="file-group"><div class="file">tests/Smoke/crypto-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Crypto ორდერის შექმნა — CITYPAY</span>
+            <span class="dur">2.6s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · 455ca95b-4d93-4c51-9358-ef142d6a5ea8
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/default-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">ორდერის შექმნა — GEL</span>
+            <span class="dur">1.0s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status INITIAL · b34e0ed1-8f52-4611-806f-8fdaeeba436c
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">ორდერის შექმნა — USD</span>
+            <span class="dur">786ms</span>
+          </summary><pre class="log">✅ Order Created — 0.1 USD · status INITIAL · 51668185-f571-4a23-97fb-da98f5365bef
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">ორდერის შექმნა — EUR</span>
+            <span class="dur">1.0s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 EUR · status INITIAL · d079f226-815b-4a88-b5ae-4e003cdd8eec
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/direct-link-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">directLinkProvider ორდერის შექმნა — CREDO</span>
+            <span class="dur">1.4s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · fdc7ea46-06d4-49d4-b2ec-56b33b1bd383
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">directLinkProvider ორდერის შექმნა — DEFAULT</span>
+            <span class="dur">1.6s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · 10284bc3-578f-4be9-90a7-58abb37c51d5
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/gepa-order-branchId.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">GEPA ორდერის შექმნა — branchId</span>
+            <span class="dur">720ms</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status INITIAL · 20ff321b-c401-48c7-a752-233ff2692091
+Payment URL: [link]</pre></details><div class="suite-group lvl1"><div class="suite">GEPA — გადახდა → Integrator refund <span class="cnt">✅ 2/2</span></div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">GEPA — გადახდა + order list - branchId</span>
+            <span class="dur">47.0s</span>
+          </summary><pre class="log">✅ Order Created — 73a4baeb-c42f-46ae-9a08-55c7b4cf5429 · branchId ff0b77e5-3306-4c58-a77c-c28e60d7420b
+📋 Order list — 2026-12-03 19:32:22 → 2026-12-03 23:59:59 · branch ff0b77e5-3306-4c58-a77c-c28e60d7420b
+   ორდერები: 1 · sumAmount 0.1 · refundedAmount 0
+   SUCCESS 1 · refunded 0 · partially refunded 0</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Integrator refund — FULL - GEPA ორდერი</span>
+            <span class="dur">646ms</span>
+          </summary><pre class="log">✅ Integrator refund (FULL) → REFUND_REQUESTED · 73a4baeb-c42f-46ae-9a08-55c7b4cf5429</pre></details></div></div><div class="file-group"><div class="file">tests/Smoke/gepa-order-status.spec.ts</div><div class="suite-group lvl1"><div class="suite">gepa — გადახდა → Integrator refund <span class="cnt">✅ 2/2</span></div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">gepa — Mastercard (BOG ბარათი) გადახდა + order status</span>
+            <span class="dur">47.5s</span>
+          </summary><pre class="log">✅ Order Created
+✅ Payment page opened
+✅ OTP: ••••
+🔍 Fetching order status...
+
+📋 ===== ORDER STATUS =====
+{
+  "integratorOrderId": "f35353b5-3b49-45df-a90c-8fab35cec407",
+  "status": "SUCCESS",
+  "report": "stromae check \n stromae check - null \n QR 145405 \n ორდერის ID: f35353b5-3b49-45df-a90c-8fab35cec407 \n თანხა: 0.1 GEL \n მეთოდი: Card \n დრო: 03.12.2026 19:33:12 \n სტატუსი: წარმატებული",
+  "initialCurrency": "GEL",
+  "acquiringCurrency": "GEL",
+  "acquiringAmount": 0.11,
+  "transactionId": 24565381
+}
+==========================</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Integrator refund — PARTIAL 0.05 gepa ორდერი</span>
+            <span class="dur">940ms</span>
+          </summary><pre class="log">✅ Integrator refund (PARTIAL 0.05) → REFUND_REQUESTED · f35353b5-3b49-45df-a90c-8fab35cec407</pre></details></div></div><div class="file-group"><div class="file">tests/Smoke/hub-transaction.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — TBC</span>
+            <span class="dur">708ms</span>
+          </summary><pre class="log">✅ Hub transfer TBC 0.1 GEL → GE••••••••0003 · uniqueId 38b7d25a-0b46-4f44-93fe-6dbbbf17cebf</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — BOG</span>
+            <span class="dur">570ms</span>
+          </summary><pre class="log">✅ Hub transfer BOG 0.1 GEL → GE••••••••7722 · uniqueId 5497000a-b852-4078-a78f-f82372f7938b</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — Liberty</span>
+            <span class="dur">506ms</span>
+          </summary><pre class="log">✅ Hub transfer Liberty 0.1 GEL → GE••••••••1001 · uniqueId 8891f0e2-039e-42f5-87e1-435a9f6ec30c</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — TBC - USD</span>
+            <span class="dur">574ms</span>
+          </summary><pre class="log">✅ Hub transfer TBC 0.1 USD → GE••••••••0003 · uniqueId aa51c27d-913c-4d5c-8694-b52e9334ee78</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — TBC - EUR</span>
+            <span class="dur">635ms</span>
+          </summary><pre class="log">✅ Hub transfer TBC 0.1 EUR → GE••••••••0003 · uniqueId fb5e72c2-f498-4346-99f8-f39fda103944</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — BOG - USD</span>
+            <span class="dur">545ms</span>
+          </summary><pre class="log">✅ Hub transfer BOG 0.1 USD → GE••••••••7722 · uniqueId 9920b601-d78e-412c-ac4a-f6552de6be09</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — BOG - EUR</span>
+            <span class="dur">524ms</span>
+          </summary><pre class="log">✅ Hub transfer BOG 0.1 EUR → GE••••••••7722 · uniqueId aab1247f-0f61-4646-b25f-7a5ff67d94c7</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — Liberty - USD</span>
+            <span class="dur">448ms</span>
+          </summary><pre class="log">✅ Hub transfer Liberty 0.1 USD → GE••••••••1001 · uniqueId 9cb14801-c24c-4566-8ee3-4c06a643adba</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub ტრანზაქცია — Liberty - EUR</span>
+            <span class="dur">432ms</span>
+          </summary><pre class="log">✅ Hub transfer Liberty 0.1 EUR → GE••••••••1001 · uniqueId b5ea3399-4ccc-462e-96ff-835e581d3cc2</pre></details></div><div class="file-group"><div class="file">tests/Smoke/open-banking-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Open Banking ორდერის შექმნა — BOG</span>
+            <span class="dur">2.4s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · a1f4b7ac-09be-45eb-b9e0-ab98f4261332
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Open Banking ორდერის შექმნა — TBC</span>
+            <span class="dur">1.5s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · bca4b329-3737-4092-a07f-fcac65fb6a20
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Open Banking ორდერის შექმნა — CREDO</span>
+            <span class="dur">1.8s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · 5eae0ade-83f0-4513-a071-11b6c3efd4b1
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Open Banking ორდერის შექმნა — LB</span>
+            <span class="dur">1.8s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status PROCESSING · 88e10fc2-8fb7-4ebc-8e2f-d571cbc72913
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/pre-auth-order.spec.ts</div><details class="test-item" data-status="fail" open>
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#f85149">❌ failed</span>
+            <span class="name">Pre-auth — amount 0.1 - complete 0.1 ₾</span>
+            <span class="dur">60.0s</span>
+          </summary><pre class="log">✅ Order Created (payWithPreAuth)
+✅ Payment page opened
+✅ OTP: ••••</pre><pre class="err">Error: Admin login failed: User auth entity not found by mobile and login type. (statusCode: 1012). შეამოწმე ADMIN_PASSWORD .env-ში.</pre></details></div><div class="file-group"><div class="file">tests/Smoke/redirect-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">ორდერის შექმნა — successRedirectUri + failRedirectUri</span>
+            <span class="dur">1.0s</span>
+          </summary><pre class="log">✅ Order Created — 0.1 GEL · status INITIAL · 10b92e61-9dda-4a6d-90f1-1f16639d7586
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/saved-card-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">ბარათის შენახვა → შენახული ბარათით გადახდა (0.1 ₾)</span>
+            <span class="dur">52.6s</span>
+          </summary><pre class="log">✅ Order Created (saveCard + CREDO)
+✅ Payment page opened
+✅ OTP: ••••
+✅ Card saved (0 ₾) — token 9b4a7dcf-a740-4529-9247-3b1b93b442de
+✅ Paid with saved card — 0.1 ₾ · 1b7783da-eeb9-42e9-8642-2d53bfd1f62d</pre></details></div><div class="file-group"><div class="file">tests/Smoke/split-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Split ორდერის შექმნა — BRANCH 0.1 + IBAN 0.1</span>
+            <span class="dur">1.2s</span>
+          </summary><pre class="log">✅ Order Created — 0.2 GEL · status INITIAL · b44050ad-196f-42f2-bf14-21f9a2a7f889
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Split ორდერის შექმნა — BRANCH 0.1 + BRANCH 0.1</span>
+            <span class="dur">1.1s</span>
+          </summary><pre class="log">✅ Order Created — 0.2 GEL · status INITIAL · 55039a9d-f0bd-4dae-b7b2-47029f5c9ccf
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Split ორდერის შექმნა — BRANCH 0.2 + IBAN 0 (შვილის თანხა 0)</span>
+            <span class="dur">1.1s</span>
+          </summary><pre class="log">✅ Order Created — 0.2 GEL · status INITIAL · 632cbe85-054f-40cb-8ece-993f25b6ca57
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Split ორდერის შექმნა — BRANCH 0 + IBAN 0.2 (მთავარი მიმღების თანხა 0)</span>
+            <span class="dur">937ms</span>
+          </summary><pre class="log">✅ Order Created — 0.2 GEL · status INITIAL · c2f9cecd-e81a-49b6-8447-d042ea8e4a37
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/subscription-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Subscription ორდერის შექმნა — IMMEDIATE HOURLY</span>
+            <span class="dur">1.9s</span>
+          </summary><pre class="log">✅ Order Created — 0.17 GEL · status PROCESSING · 2c7d03e2-ddc1-4b76-86fe-c714a551017c
+Payment URL: [link]</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Subscription ორდერის შექმნა — SCHEDULED HOURLY - startDate</span>
+            <span class="dur">1.6s</span>
+          </summary><pre class="log">✅ Order Created — 0.13 GEL · status PROCESSING · dc050c92-8153-49cb-8c31-070e01f2dcf2
+Payment URL: [link]</pre></details></div><div class="file-group"><div class="file">tests/Smoke/valid-until-order.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">validUntil — არასწორი CVV → ორდერი ხელახლა იხსნება</span>
+            <span class="dur">23.9s</span>
+          </summary><pre class="log">✅ Order Created (validUntil 2026-12-04 15:36:10) — 7d941c08-8424-4733-ae99-d7360224af46
+Payment URL: [link]
+❌ Payment failed (wrong CVV) — status INITIAL
+✅ Order reopened — card form available (validUntil works)</pre></details></div><div class="file-group"><div class="file">tests/Smoke/withdrawal.spec.ts</div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Withdrawal — ბალანსიდან 0.1 ₾ IBAN-ზე</span>
+            <span class="dur">5.6s</span>
+          </summary><pre class="log">✅ Withdrawal 0.1 GEL → GE••••••••0124 · balance 12.79 → 12.69</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Hub-ის ბალანსიდან მერჩანტის ბალანსზე გადარიცხვა</span>
+            <span class="dur">3.3s</span>
+          </summary><pre class="log">✅ hub client 4c95a967-2e28-43cc-8a81-1614bf738ef4 → მერჩანტი 591••••80 0.1 GEL: Hub 778.7 → 778.6 · მერჩანტი 12.69 → 12.79</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">მერჩანტის ბალანსიდან Hub-ის ბალანსზე გადარიცხვა</span>
+            <span class="dur">5.1s</span>
+          </summary><pre class="log">✅ მერჩანტი 591••••80 → hub client 4c95a967-2e28-43cc-8a81-1614bf738ef4 0.1 GEL: Hub 778.6 → 778.7 · მერჩანტი 12.79 → 12.69</pre></details></div>
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.card');
+      const items = document.querySelectorAll('.test-item');
+      const groups = document.querySelectorAll('.file-group, .suite-group');
+      function applyFilter(f) {
+        items.forEach((it) => {
+          it.style.display = (f === 'all' || it.dataset.status === f) ? '' : 'none';
+        });
+        // ცარიელი file-group-ის header დამალვა
+        groups.forEach((g) => {
+          let anyVisible = false;
+          g.querySelectorAll('.test-item').forEach((it) => {
+            if (it.style.display !== 'none') anyVisible = true;
+          });
+          g.style.display = anyVisible ? '' : 'none';
+        });
+        cards.forEach((c) => c.classList.toggle('active', c.dataset.filter === f));
+      }
+      cards.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+    })();
+  </script>
+</body>
+</html>
